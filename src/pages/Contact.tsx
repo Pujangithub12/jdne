@@ -1,327 +1,266 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Send,
-  MessageCircle,
-  AlertCircle,
-} from "lucide-react";
-import SectionHeader from "../components/SectionHeader";
+import { TrendingDown, Leaf, Battery } from "lucide-react";
 import Seo from "../components/Seo";
+import team from "../assets/team.jpeg";
+import Kishor from "../assets/founders/kishor.jpg";
+import Kuber from "../assets/founders/kubermani.jpg";
+import Damayanti from "../assets/team/damayanti.jpg";
+import Arjun from "../assets/team/Arjun.jpg";
+import Prayash from "../assets/team/prayash.jpeg";
+import Kusum from "../assets/team/kusum.png";
+import Pushpa from "../assets/team/pushpa.jpeg";
+import Kadam from "../assets/team/kadam.jpg";
+import Mukesh from "../assets/team/mukesh.jpeg";
+import Prabin from "../assets/team/prabin.jpg";
+import Promod from "../assets/team/Promod.jpg";
+import Suresh from "../assets/team/suresh.jpg";
+import Bisham from "../assets/team/Bisham.jpg";
+import Abishek from "../assets/team/Abishek.jpg";
 
-interface FormErrors {
-  name?: string;
-  email?: string;
-  phone?: string;
-  message?: string;
-}
 
-const Contact: React.FC = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "Solar",
-    message: "",
-  });
 
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
+const stats = [
+  { label: "Utility-Scale Solar Delivered", value: "18.5 MW" },
+  { label: "C&I Rooftop Solar Completed", value: "1.5+ MWp" },
+  { label: "CO₂ Avoided via Biomass Switches", value: "947 t/yr" },
+  { label: "Utility-Scale Solar in Pipeline", value: "48+ MW" },
+];
 
-  const validate = (data = formData): FormErrors => {
-    const newErrors: FormErrors = {};
+const valueProps = [
+  {
+    icon: <TrendingDown className="text-green-600" />,
+    title: "Cost Savings",
+    description:
+      "Reduce your electricity bills by up to 80% with our efficient energy solutions.",
+  },
+  {
+    icon: <Leaf className="text-green-600" />,
+    title: "Sustainability",
+    description:
+      "Minimize your carbon footprint and contribute to a cleaner, greener planet.",
+  },
+  {
+    icon: <Battery className="text-green-600" />,
+    title: "Energy Independence",
+    description:
+      "Protect yourself from rising utility costs and grid failures with backup storage.",
+  },
+];
 
-    if (!data.name.trim()) {
-      newErrors.name = "Full name is required";
-    } else if (data.name.trim().length < 2) {
-      newErrors.name = "Name must be at least 2 characters";
-    }
+const teamMembers = [
+  {
+    name: "Dimyamati Poudel",
+    position: "Chairman",
+    image: Damayanti,
+  },
+  {
+    name: "Kuber Mani Nepal",
+    position: "Advisor",
+    image: Kuber,
+  },
+  {
+    name: "Kishor Neupane",
+    position: "Director",
+    image: Kishor,
+  },
+  {
+    name: "Kadam Mani Nepal",
+    position: "Technical Director",
+    image: Kadam,
+  },
+  {
+    name: "Bisham Bharati",
+    position: "Advisor",
+    image: Bisham,
+  },
+  {
+    name: "Prabin Dhakal",
+    position: "Mechanical Engineer",
+    image: Prabin,
+  },
+  {
+    name: "Pramod Shah",
+    position: "Electrical Engineer",
+    image: Promod,
+  },
+  {
+    name: "Mukesh Neupane",
+    position: "General Manager",
+    image: Mukesh,
+  },
+  {
+    name: "Pushpa Mahat",
+    position: "Business Development Manager",
+    image: Pushpa,
+  },
+  {
+    name: "Abishek Parajuli",
+    position: "Advisor",
+    image: Abishek,
+  },
+  {
+    name: "Arjun Nepal",
+    position: "Project Coordinator",
+    image: Arjun,
+  },
+  {
+    name: "Suresh Kumar",
+    position: "Electrical Engineer",
+    image: Suresh,
+  },
+  {
+    name: "Prayash Dahal",
+    position: "Solar Engineer",
+    image: Prayash,
+  },
+  {
+    name: "Kushum Lama",
+    position: "Accountant",
+    image: Kusum,
+  },
+];
 
-    if (!data.email.trim()) {
-      newErrors.email = "Email address is required";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-      newErrors.email = "Please enter a valid email address";
-    }
-
-    if (!data.phone.trim()) {
-      newErrors.phone = "Phone number is required";
-    } else if (!/^(?:\+977|0)?[97]\d{9}$/.test(data.phone.replace(/\s/g, ""))) {
-      newErrors.phone = "Enter a valid Nepal number (e.g. +977 98XXXXXXXX)";
-    }
-
-    if (!data.message.trim()) {
-      newErrors.message = "Message is required";
-    } else if (data.message.trim().length < 10) {
-      newErrors.message = "Message must be at least 10 characters";
-    }
-
-    return newErrors;
-  };
-
-  const handleBlur = (field: string) => {
-    setTouched((prev) => ({ ...prev, [field]: true }));
-    setErrors(validate());
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >,
-  ) => {
-    const { name, value } = e.target;
-    const updated = { ...formData, [name]: value };
-    setFormData(updated);
-    if (touched[name]) {
-      setErrors(validate(updated));
-    }
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setTouched({ name: true, email: true, phone: true, message: true });
-    const validationErrors = validate();
-    setErrors(validationErrors);
-
-    if (Object.keys(validationErrors).length === 0) {
-      alert("Thank you for your inquiry! We will contact you shortly.");
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        service: "Solar",
-        message: "",
-      });
-      setTouched({});
-      setErrors({});
-    }
-  };
-
-  const inputClass = (field: string) =>
-    `w-full bg-gray-50 border-0 rounded-xl px-4 py-4 text-base focus:ring-2 outline-none transition-all ${
-      errors[field as keyof FormErrors] && touched[field]
-        ? "ring-2 ring-red-400 bg-red-50"
-        : "focus:ring-green-600"
-    }`;
-
+const About: React.FC = () => {
   return (
-    <section id="contact" className="py-24 bg-gray-50">
+    <section id="about" className="pt-40 pb-24 bg-white overflow-hidden">
       <Seo
-        title="Contact Us"
-        description="Get in touch with Janda Devi Nepal Energy (JDNE) in Kathmandu, Nepal for a free consultation on solar, biomass, or hydropower projects."
-        path="/contact"
+        title="About Us"
+        description="Learn about Janda Devi Nepal Energy (JDNE) — our mission, leadership, and track record delivering solar, biomass, and hydropower projects across Nepal."
+        path="/about"
       />
       <div className="container mx-auto px-4 md:px-6">
-        <SectionHeader
-          title="Get in Touch"
-          subtitle="Ready to start your green energy journey? Contact us today for a free consultation and quote."
-        />
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {/* Contact Info & Map */}
+        <div className="flex flex-col lg:flex-row gap-16 items-start">
+          {/* Image Side */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
+            initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
+            className="lg:w-1/2 relative mt-10"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
-              <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-                <div className="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mb-4">
-                  <Phone size={24} />
-                </div>
-                <h4 className="font-bold text-gray-900 mb-1 text-lg">
-                  Call Us
-                </h4>
-                <p className="text-gray-600 text-base">+977-98011 95043</p>
-                {/* <p className="text-gray-600 text-base">+977 98XXXXXXXX</p> */}
-              </div>
-              <div className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
-                <div className="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mb-4">
-                  <Mail size={24} />
-                </div>
-                <h4 className="font-bold text-gray-900 mb-1 text-lg">
-                  Email Us
-                </h4>
-                <p className="text-gray-600 text-base">jdnepalenergy@gmail.com</p>
-                {/* <p className="text-gray-600 text-base">sales@jandaenergy.com</p> */}
-              </div>
-            </div>
-
-            {/* Google Maps — Trade Tower, Kathmandu */}
-            <div className="w-full h-80 bg-gray-200 rounded-3xl overflow-hidden shadow-inner relative">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.293036858482!2d85.3186!3d27.6947!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64af4f47d%3A0x1234567890abcdef!2sTrade%20Tower!5e0!3m2!1sen!2snp!4v1716812000000!5m2!1sen!2snp"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Trade Tower Kathmandu"
-                className="grayscale-[20%] hover:grayscale-0 transition-all duration-500"
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+              <img
+                src={team}
+                alt="Our Team"
+                className="w-full h-[500px] object-cover"
               />
-              <a
-                href="https://maps.google.com/?q=Trade+Tower,+Thapathali,+Kathmandu"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute bottom-4 right-4 bg-white text-gray-900 px-4 py-2 rounded-lg text-sm font-bold shadow-lg hover:bg-gray-900 hover:text-white transition-colors flex items-center gap-2"
-              >
-                <MapPin size={16} />
-                Open in Google Maps
-              </a>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
             </div>
-            <p className="mt-3 text-gray-500 text-sm flex items-center gap-2">
-              <MapPin size={16} className="text-green-600" />
-              Trade Tower, Thapathali, Kathmandu, Nepal
-            </p>
+            {/* Floating Card */}
+            <div className="absolute -bottom-10 -right-10 hidden md:block bg-green-600 p-8 rounded-2xl text-white shadow-xl max-w-xs">
+              <p className="text-3xl font-bold mb-2">8+</p>
+              <p className="text-sm font-medium opacity-90">
+                Years of excellence in renewable energy sector.
+              </p>
+            </div>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Content Side */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
+            initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="bg-white p-10 md:p-12 rounded-[2.5rem] shadow-2xl border border-gray-100"
+            className="lg:w-1/2"
           >
-            <h3 className="text-2xl font-bold text-gray-900 mb-8">
-              Send us a message
-            </h3>
-            <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Name */}
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">
-                    Full Name
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur("name")}
-                    className={inputClass("name")}
-                    placeholder="John Doe"
-                  />
-                  {errors.name && touched.name && (
-                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
-                      <AlertCircle size={14} /> {errors.name}
-                    </p>
-                  )}
-                </div>
+            <span className="text-green-600 font-bold tracking-widest uppercase text-sm mb-4 block">
+              About Our Company
+            </span>
+            <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              Pioneering the Path to{" "}
+              <span className="text-green-600">Energy Freedom</span>
+            </h1>
+            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+              Janda Devi Nepal Energy Pvt. Ltd. (JDNE), established in 2019, is
+              a Kathmandu-based renewable energy company working across solar
+              PV, biomass energy, power transmission, and hydropower
+              consulting. From utility-scale solar farms to industrial biomass
+              conversions, JDNE delivers complete engineering, procurement,
+              and construction (EPC) services together with feasibility
+              studies, regulatory support, and long-term operation and
+              maintenance.
+            </p>
+            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+              JDNE's track record includes the installation of 18.5 MW of
+              grid-connected solar capacity, construction of 33 kV
+              transmission infrastructure, and pioneering RESCO-model biomass
+              projects that have helped Nepali industries replace diesel,
+              furnace oil, and LPG with clean, locally produced biomass
+              pellets. The company works closely with the Alternative Energy
+              Promotion Centre (AEPC) under the Sustainable Energy Challenge
+              Fund (SECF) to expand renewable energy access for micro, small,
+              and medium enterprises (MSMEs).
+            </p>
 
-                {/* Email */}
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">
-                    Email Address
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur("email")}
-                    className={inputClass("email")}
-                    placeholder="john@example.com"
-                  />
-                  {errors.email && touched.email && (
-                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
-                      <AlertCircle size={14} /> {errors.email}
-                    </p>
-                  )}
+            <div className="space-y-6 mb-10">
+              {valueProps.map((prop, index) => (
+                <div key={index} className="flex gap-4">
+                  <div className="mt-1">{prop.icon}</div>
+                  <div>
+                    <h4 className="font-bold text-gray-900">{prop.title}</h4>
+                    <p className="text-gray-600 text-sm">{prop.description}</p>
+                  </div>
                 </div>
-              </div>
+              ))}
+            </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Phone */}
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">
-                    Phone Number
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleChange}
-                    onBlur={() => handleBlur("phone")}
-                    className={inputClass("phone")}
-                    placeholder="+977 98XXXXXXXX"
-                  />
-                  {errors.phone && touched.phone && (
-                    <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
-                      <AlertCircle size={14} /> {errors.phone}
-                    </p>
-                  )}
-                </div>
-
-                {/* Service */}
-                <div>
-                  <label className="block text-sm font-bold text-gray-700 mb-2">
-                    Interested In
-                  </label>
-                  <select
-                    name="service"
-                    value={formData.service}
-                    onChange={handleChange}
-                    className="w-full bg-gray-50 border-0 rounded-xl px-4 py-4 text-base focus:ring-2 focus:ring-green-600 outline-none transition-all appearance-none"
-                  >
-                    <option value="Solar">Solar Solutions</option>
-                    <option value="Biomass">Biomass Conversion</option>
-                    <option value="Hydro">Hydropower & Grid</option>
-                    <option value="Other">Other Services</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Message */}
-              <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">
-                  Message
-                </label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  value={formData.message}
-                  onChange={handleChange}
-                  onBlur={() => handleBlur("message")}
-                  className={`${inputClass("message")} resize-none`}
-                  placeholder="Tell us about your project requirements..."
-                />
-                {errors.message && touched.message && (
-                  <p className="mt-1.5 text-sm text-red-500 flex items-center gap-1">
-                    <AlertCircle size={14} /> {errors.message}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-gray-100">
+              {stats.map((stat, index) => (
+                <div key={index}>
+                  <p className="text-2xl font-extrabold text-green-600">
+                    {stat.value}
                   </p>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-green-600 hover:bg-green-700 text-white py-5 rounded-xl font-bold text-lg flex items-center justify-center gap-3 transition-all shadow-xl shadow-green-500/20"
-              >
-                Send Inquiry
-                <Send size={20} />
-              </button>
-            </form>
+                  <p className="text-xs text-gray-500 font-bold uppercase tracking-wider">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
-      </div>
 
-      {/* Floating WhatsApp Button */}
-      <a
-        href="https://wa.me/97798XXXXXXXX"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-8 right-8 z-[100] w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all hover:bg-green-600 group"
-      >
-        <MessageCircle size={32} />
-        <span className="absolute right-full mr-4 bg-white text-gray-900 px-4 py-2 rounded-lg text-sm font-bold shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-          Chat with us on WhatsApp
-        </span>
-      </a>
+        {/* Team Section */}
+        <div className="mt-32">
+          <div className="text-center mb-16">
+            <span className="text-green-600 font-bold tracking-widest uppercase text-sm mb-4 block">
+              Our Team
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+              Meet the <span className="text-green-600">Leadership</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+            {teamMembers.map((member, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.05 }}
+                className="flex flex-col items-center text-center"
+              >
+                <div className="w-48 h-48 rounded-full overflow-hidden shadow-xl border-4 border-green-100 mb-5">
+                  <img
+                    src={member.image}
+                    alt={member.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-1">
+                  {member.name}
+                </h3>
+                <p className="text-green-600 font-semibold text-sm uppercase tracking-wider">
+                  {member.position}
+                </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </div>
     </section>
   );
 };
 
-export default Contact;
+export default About;

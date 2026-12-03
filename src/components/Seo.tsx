@@ -19,7 +19,16 @@ const setMeta = (attr: "name" | "property", key: string, content: string) => {
   tag.setAttribute("content", content);
 };
 
+// During prerender (Node) record this page's meta so scripts/prerender.mjs can write it into the static HTML.
+const recordForPrerender = (seo: SeoProps) => {
+  if (typeof window === "undefined") {
+    (globalThis as { __SEO__?: SeoProps }).__SEO__ = seo;
+  }
+};
+
 const Seo: React.FC<SeoProps> = ({ title, description, path = "" }) => {
+  recordForPrerender({ title, description, path });
+
   useEffect(() => {
     const fullTitle = title.includes(SITE_NAME)
       ? title

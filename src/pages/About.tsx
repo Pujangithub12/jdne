@@ -167,10 +167,10 @@ const About: React.FC = () => {
             <span className="text-green-600 font-bold tracking-widest uppercase text-sm mb-4 block">
               About Our Company
             </span>
-            <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+            <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
               Pioneering the Path to{" "}
               <span className="text-green-600">Energy Freedom</span>
-            </h2>
+            </h1>
             <p className="text-lg text-gray-600 mb-6 leading-relaxed">
               Janda Devi Nepal Energy Pvt. Ltd. (JDNE), established in 2019, is
               a Kathmandu-based renewable energy company working across solar
